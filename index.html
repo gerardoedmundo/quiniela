@@ -1,485 +1,154 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Quiniela Liga MX Apertura 2026</title>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173e79">
+<title>Quiniela Liga MX - La Gran Final</title>
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: 'Poppins', sans-serif;
-    background: linear-gradient(135deg, #0f172a, #1d4ed8, #0284c7);
-    min-height: 100vh;
-    padding: 15px;
-    color: #0f172a;
-}
-
-.container {
-    max-width: 850px;
-    width: 100%;
-    margin: auto;
-}
-
-.header {
-    text-align: center;
-    margin-bottom: 22px;
-    color: #ffffff;
-}
-
-.header h1 {
-    font-size: 2.2rem;
-}
-
-.header p {
-    color: #dbeafe;
-    margin-top: 5px;
-}
-
-.badge {
-    background: #090d16;
-    color: #7dd3fc;
-    border: 1px solid rgba(125, 211, 252, 0.35);
-    padding: 7px 18px;
-    border-radius: 20px;
-    display: inline-block;
-    margin-top: 10px;
-    font-size: 13px;
-}
-
-.card {
-    background: #ffffff;
-    border: 1px solid #93c5fd;
-    border-radius: 18px;
-    padding: 20px;
-    margin-bottom: 18px;
-    box-shadow: 0 10px 25px rgba(2, 6, 23, 0.22);
-}
-
-.section-title {
-    font-size: 1.2rem;
-    margin-bottom: 15px;
-    color: #0f172a;
-}
-
-label[for="nombre"] {
-    display: block;
-    margin-bottom: 8px;
-    font-size: 14px;
-    font-weight: 600;
-}
-
-input[type="text"],
-select {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #93c5fd;
-    border-radius: 10px;
-    font-size: 16px;
-    font-family: inherit;
-    background: #ffffff;
-    color: #0f172a;
-}
-
-input[type="text"]:focus,
-select:focus {
-    outline: none;
-    border-color: #2563eb;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
-}
-
-.partido {
-    border: 1px solid #bfdbfe;
-    border-radius: 13px;
-    padding: 16px;
-    margin-bottom: 14px;
-    background: #f8fbff;
-}
-
-.partido:last-child {
-    margin-bottom: 0;
-}
-
-.partido-titulo {
-    font-weight: 700;
-    text-align: center;
-    margin-bottom: 13px;
-    color: #1d4ed8;
-    font-size: 14px;
-}
-
-.equipos {
-    display: grid;
-    grid-template-columns: 1fr 45px 1fr;
-    align-items: center;
-    gap: 8px;
-}
-
-.equipo {
-    border: 2px solid #cbd5e1;
-    border-radius: 12px;
-    padding: 14px 8px;
-    text-align: center;
-    cursor: pointer;
-    font-weight: 700;
-    transition: 0.2s;
-    background: #ffffff;
-}
-
-.equipo:hover {
-    border-color: #2563eb;
-    background: #eff6ff;
-}
-
-.equipo:has(input:checked) {
-    background: #dbeafe;
-    border: 2px solid #1d4ed8;
-    color: #0f172a;
-}
-
-.equipo input {
-    display: block;
-    margin: 0 auto 8px;
-    width: 19px;
-    height: 19px;
-    accent-color: #1d4ed8;
-    cursor: pointer;
-}
-
-.vs {
-    text-align: center;
-    font-weight: 700;
-    color: #1d4ed8;
-}
-
-.instrucciones {
-    background: #090d16;
-    color: #e0f2fe;
-    border: 1px solid rgba(125, 211, 252, 0.25);
-    padding: 13px;
-    border-radius: 10px;
-    text-align: center;
-    margin-bottom: 18px;
-    font-size: 13px;
-}
-
-.submit-btn {
-    width: 100%;
-    padding: 16px;
-    border: none;
-    border-radius: 13px;
-    background: #090d16;
-    color: #7dd3fc;
-    border: 1px solid rgba(125, 211, 252, 0.35);
-    font-family: inherit;
-    font-weight: 700;
-    cursor: pointer;
-    font-size: 17px;
-    margin: 8px 0 20px;
-    transition: background 0.2s, transform 0.15s;
-}
-
-.submit-btn:hover {
-    background: #172554;
-}
-
-.nota {
-    text-align: center;
-    font-size: 12px;
-    color: #e0f2fe;
-    margin-bottom: 12px;
-}
-
-@media (max-width: 600px) {
-    .header h1 {
-        font-size: 1.6rem;
-    }
-
-    .card {
-        padding: 14px;
-    }
-
-    .equipos {
-        grid-template-columns: 1fr 30px 1fr;
-        gap: 5px;
-    }
-
-    .equipo {
-        font-size: 13px;
-        padding: 12px 4px;
-    }
-}
+:root{--ink:#192c47;--muted:#71819a;--blue:#327cc0;--line:#d9e3ef}
+*{box-sizing:border-box}body{margin:0;padding:18px 10px;background:#e8eef7;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+.app{max-width:540px;margin:auto}.shell{background:#f1f5fb;border:1px solid #dce5f0;border-radius:23px;padding:15px;box-shadow:0 12px 35px #172b4d16}
+.hero{background:linear-gradient(120deg,#173e79,#327cc0 60%,#b83248);color:white;border-radius:18px;padding:23px 15px;text-align:center}
+.hero small{letter-spacing:3px;font-size:10px;font-weight:900;color:#e0f5ff}.hero h1{font-size:29px;line-height:1.05;margin:10px 0;font-weight:900}.hero p{font-size:12px;color:#f1f7ff;line-height:1.5;margin:0}.ball{font-size:30px;margin-top:8px}
+.label{display:block;font-size:12px;font-weight:900;margin:17px 0 7px;color:#243b5b}
+select,input{width:100%;background:white;border:1px solid #cbd8e8;border-radius:12px;padding:14px;font-size:16px;color:#182e4d;outline:none;font-family:inherit}
+select:focus,input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #327cc022}
+.helper{font-size:11px;color:#71819a;margin:7px 2px 0;line-height:1.45}
+.match{background:white;border:1px solid var(--line);border-radius:17px;padding:14px;margin-top:13px;box-shadow:0 4px 12px #243b5b09}
+.matchhead{display:flex;justify-content:space-between;align-items:center;gap:5px}.matchhead strong{font-size:12px;letter-spacing:1px;color:#253f62}
+.tag{background:#e6f2ff;color:#2266a5;border-radius:30px;padding:5px 8px;font-size:9px;font-weight:900}
+.versus{text-align:center;font-size:11px;color:var(--muted);font-weight:800;margin:11px 0}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.team{border:2px solid #e1e7ef;background:#f9fbfe;border-radius:14px;min-height:130px;padding:10px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;cursor:pointer;color:#1d3150}
+.team img{width:66px;height:66px;object-fit:contain;background:white;border-radius:12px;padding:3px}.fallback{width:66px;height:66px;border-radius:50%;display:none;align-items:center;justify-content:center;background:#e7edf6;color:#1b355b;font-size:20px;font-weight:900}
+.team b{font-size:13px;text-align:center}.team small{font-size:9px;color:#75849b;font-weight:800}
+.team.active{background:#eaf5ff;border-color:var(--blue);box-shadow:0 3px 12px #327cc022}
+.team[data-value="Toluca"].active,.team[data-value="Chivas"].active{border-color:#bd303e;background:#fff0f0}
+.team[data-value="Cruz Azul"].active,.team[data-value="Monterrey"].active{border-color:#2164b2;background:#eef5ff}
+.selected-label{font-size:9px;color:#22785e;font-weight:900;min-height:11px}
+.progress{margin-top:15px;padding:13px;background:white;border:1px solid #dce5ef;border-radius:13px}
+.progressrow{display:flex;justify-content:space-between;font-size:11px;font-weight:900;color:#38516f}
+.bar{height:7px;border-radius:20px;background:#e4ebf4;margin-top:9px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#2b9c8c,#4689d4);transition:width .2s}
+.action{width:100%;padding:15px;border:0;border-radius:12px;margin-top:10px;font-weight:900;font-size:13px;cursor:pointer}
+.pdf{background:linear-gradient(100deg,#2865b5,#4e83d1);color:white}.wa{background:#159d64;color:white}.clear{background:white;color:#38516f;border:1px solid #d3deeb}
+.action:disabled{opacity:.4;cursor:not-allowed}.result{display:none;background:#e9f7ef;border:1px solid #a8dbc0;padding:13px;border-radius:13px;margin-top:13px;color:#185a3b}
+.rules{background:#e8eef7;border-radius:12px;padding:12px;margin-top:15px;color:#4b5f7a;font-size:10px;line-height:1.7}.footer{text-align:center;font-size:10px;color:#8795a8;margin-top:13px}
+@media(max-width:360px){body{padding:8px}.shell{padding:10px}.hero h1{font-size:25px}.team img,.fallback{width:57px;height:57px}}
 </style>
 </head>
+<body><main class="app"><div class="shell">
+<header class="hero"><small>LIGA MX · APERTURA 2026</small><h1>QUINIELA<br>LA GRAN FINAL</h1><p>¡Adivina qué dos equipos llegarán a disputar el campeonato!</p><div class="ball">⚽ 🏆 ⚽</div></header>
 
-<body>
+<label class="label" for="participant">NOMBRE DEL PARTICIPANTE</label>
+<select id="participant">
+<option value="">Selecciona tu nombre</option>
+<option>ROMMEL</option>
+<option>ADÁN</option>
+<option>CARLOS ORTÍZ</option>
+<option>GERARDO CALZADA</option>
+<option>GERARDO MOCIÑO</option>
+<option>TOÑO</option>
+<option>TERRON</option>
+<option>OSCAR</option>
+<option>BRAULIO</option>
+<option>ODYN CALZADA</option>
+<option>TRINI</option>
+<option>LOVERA</option>
+<option>FABIÁN</option>
+<option>VICENTE R.</option>
+<option>TOMÁS R.</option>
+<option>ZAPATA</option>
+<option value="OTRO">OTRO PARTICIPANTE</option>
+</select>
+<input id="otherName" type="text" maxlength="60" placeholder="Escribe tu nombre" autocomplete="name" style="display:none;margin-top:10px">
+<p class="helper">Selecciona tu nombre de la lista. Si no aparece, elige “Otro participante”.</p>
 
-<div class="container">
+<section class="match"><div class="matchhead"><strong>01 · PRIMER FINALISTA</strong><span class="tag">ELIGE UNO</span></div><div class="versus">TOLUCA VS CRUZ AZUL</div><div class="choices">
+<button class="team" type="button" data-group="one" data-value="Toluca"><img src="https://img.favpng.com/1/16/0/deportivo-toluca-f-c-liga-mx-monarcas-morelia-santos-laguna-c-f-pachuca-png-favpng-CQfjBwvFHMyB6GXPMJmz160kW.jpg" alt="Escudo de Toluca"><span class="fallback">TOL</span><b>TOLUCA</b><small>DIABLOS ROJOS</small><span class="selected-label"></span></button>
+<button class="team" type="button" data-group="one" data-value="Cruz Azul"><img src="https://c0.klipartz.com/pngpicture/397/781/sticker-png-ciudad-cooperativa-cruz-azul-liga-mx-dream-league-soccer-cruz-azul-hidalgo-football-logo-sports-area-mexico-line.png" alt="Escudo de Cruz Azul"><span class="fallback">CA</span><b>CRUZ AZUL</b><small>LA MÁQUINA</small><span class="selected-label"></span></button>
+</div></section>
 
-    <div class="header">
-        <h1>🏆 Quiniela Liga MX</h1>
-        <p>Apertura 2026 · Cuartos de Final</p>
-        <div class="badge">¡Pronostica a los 4 semifinalistas!</div>
-    </div>
+<section class="match"><div class="matchhead"><strong>02 · SEGUNDO FINALISTA</strong><span class="tag">ELIGE UNO</span></div><div class="versus">CHIVAS VS MONTERREY</div><div class="choices">
+<button class="team" type="button" data-group="two" data-value="Chivas"><img src="https://toppng.com/uploads/preview/chivas-logo-vector-free-download-11574142315zyuxp554ly.png" alt="Escudo de Chivas"><span class="fallback">CH</span><b>CHIVAS</b><small>EL REBAÑO</small><span class="selected-label"></span></button>
+<button class="team" type="button" data-group="two" data-value="Monterrey"><img src="https://img.favpng.com/2/21/7/c-f-monterrey-liga-mx-club-puebla-club-necaxa-tigres-uanl-png-favpng-bcgpvLaGZMQE27d5fFMWez3TQ.jpg" alt="Escudo de Monterrey"><span class="fallback">MTY</span><b>MONTERREY</b><small>RAYADOS</small><span class="selected-label"></span></button>
+</div></section>
 
-    <div class="card">
-        <h2 class="section-title">👤 Datos del participante</h2>
-
-        <label for="nombre">Selecciona tu nombre:</label>
-        <select id="nombre">
-            <option value="">Selecciona tu nombre</option>
-            <option>ROMMEL</option>
-            <option>ADÁN</option>
-            <option>CARLOS ORTÍZ</option>
-            <option>GERARDO CALZADA</option>
-            <option>GERARDO MOCIÑO</option>
-            <option>TOÑO</option>
-            <option>TERRON</option>
-            <option>OSCAR</option>
-            <option>BRAULIO</option>
-            <option>ODYN CALZADA</option>
-            <option>TRINI</option>
-            <option>LOVERA</option>
-            <option>FABIÁN</option>
-            <option>VICENTE R.</option>
-            <option>TOMÁS R.</option>
-            <option>ZAPATA</option>
-            <option value="OTRO">OTRO PARTICIPANTE</option>
-        </select>
-
-        <input
-            type="text"
-            id="otroNombre"
-            placeholder="Escribe tu nombre"
-            style="display:none; margin-top:10px;"
-        >
-    </div>
-
-    <div class="instrucciones">
-        Selecciona solamente un equipo por enfrentamiento.
-        ¡Los cuatro equipos que elijas serán tus semifinalistas!
-    </div>
-
-    <div class="card">
-        <h2 class="section-title">⚽ Elige a los equipos que avanzan</h2>
-
-        <div class="partido">
-            <div class="partido-titulo">ENFRENTAMIENTO 1</div>
-            <div class="equipos">
-                <label class="equipo">
-                    <input type="radio" name="partido1" value="CHIVAS">
-                    CHIVAS
-                </label>
-                <div class="vs">VS</div>
-                <label class="equipo">
-                    <input type="radio" name="partido1" value="PACHUCA">
-                    PACHUCA
-                </label>
-            </div>
-        </div>
-
-        <div class="partido">
-            <div class="partido-titulo">ENFRENTAMIENTO 2</div>
-            <div class="equipos">
-                <label class="equipo">
-                    <input type="radio" name="partido2" value="CRUZ AZUL">
-                    CRUZ AZUL
-                </label>
-                <div class="vs">VS</div>
-                <label class="equipo">
-                    <input type="radio" name="partido2" value="LEÓN">
-                    LEÓN
-                </label>
-            </div>
-        </div>
-
-        <div class="partido">
-            <div class="partido-titulo">ENFRENTAMIENTO 3</div>
-            <div class="equipos">
-                <label class="equipo">
-                    <input type="radio" name="partido3" value="AMÉRICA">
-                    AMÉRICA
-                </label>
-                <div class="vs">VS</div>
-                <label class="equipo">
-                    <input type="radio" name="partido3" value="MONTERREY">
-                    MONTERREY
-                </label>
-            </div>
-        </div>
-
-        <div class="partido">
-            <div class="partido-titulo">ENFRENTAMIENTO 4</div>
-            <div class="equipos">
-                <label class="equipo">
-                    <input type="radio" name="partido4" value="ATLAS">
-                    ATLAS
-                </label>
-                <div class="vs">VS</div>
-                <label class="equipo">
-                    <input type="radio" name="partido4" value="TOLUCA">
-                    TOLUCA
-                </label>
-            </div>
-        </div>
-    </div>
-
-    <p class="nota">
-        Revisa tus cuatro selecciones antes de generar tu quiniela.
-    </p>
-
-    <button type="button" class="submit-btn" onclick="generarPDF()">
-        📄 GENERAR MI QUINIELA EN PDF
-    </button>
-
-</div>
-
+<div class="progress"><div class="progressrow"><span id="count">0 DE 2 ELECCIONES</span><span id="percent">0%</span></div><div class="bar"><div class="fill" id="progressFill"></div></div></div>
+<button type="button" class="action pdf" id="downloadPdf" disabled>↓ &nbsp; DESCARGAR MI QUINIELA PDF</button>
+<button type="button" class="action wa" id="sendWhatsApp" disabled>ENVIAR PRONÓSTICO POR WHATSAPP ↗</button>
+<button type="button" class="action clear" id="clear">BORRAR Y VOLVER A ELEGIR</button>
+<div class="result" id="result" aria-live="polite"><strong>¡Pronóstico listo!</strong><div id="resultText" style="font-size:12px;line-height:1.7;margin-top:6px"></div></div>
+<div class="rules"><b>REGLAS DE LA QUINIELA</b><br>• Elegir un equipo de cada semifinal.<br>• Gana quien acierte los dos equipos que disputarán la gran final.<br>• No importa el marcador.<br>• Si varias personas aciertan, comparten el triunfo.</div>
+<div class="footer">QUINIELA ENTRE COMPAÑEROS · ¡QUE GANE EL MEJOR PRONÓSTICO!</div>
+</div></main>
 <script>
-document.getElementById("nombre").addEventListener("change", function () {
-    const otro = document.getElementById("otroNombre");
-
-    if (this.value === "OTRO") {
-        otro.style.display = "block";
-        otro.focus();
-    } else {
-        otro.style.display = "none";
-        otro.value = "";
-    }
+(()=>{
+const picks={one:"",two:""};
+const participant=document.getElementById("participant");
+const otherName=document.getElementById("otherName");
+const pdf=document.getElementById("downloadPdf");
+const wa=document.getElementById("sendWhatsApp");
+const result=document.getElementById("result");
+function participantName(){return participant.value==="OTRO"?otherName.value.trim():participant.value.trim()}
+participant.addEventListener("change",()=>{
+const isOther=participant.value==="OTRO";
+otherName.style.display=isOther?"block":"none";
+if(!isOther)otherName.value="";
+update();
+if(isOther)otherName.focus();
 });
-
-function generarPDF() {
-    if (!window.jspdf || !window.jspdf.jsPDF) {
-        alert("No se pudo cargar la librería de PDF. Verifica tu conexión a internet e intenta de nuevo.");
-        return;
-    }
-
-    const seleccion = document.getElementById("nombre").value;
-    const otroNombre = document.getElementById("otroNombre").value.trim();
-
-    const nombre = seleccion === "OTRO" ? otroNombre : seleccion;
-
-    if (!nombre) {
-        alert("Por favor, selecciona o escribe tu nombre.");
-        return;
-    }
-
-    const partidos = [
-        { nombre: "CHIVAS VS PACHUCA", grupo: "partido1" },
-        { nombre: "CRUZ AZUL VS LEÓN", grupo: "partido2" },
-        { nombre: "AMÉRICA VS MONTERREY", grupo: "partido3" },
-        { nombre: "ATLAS VS TOLUCA", grupo: "partido4" }
-    ];
-
-    const pronosticos = [];
-
-    for (const partido of partidos) {
-        const elegido = document.querySelector(
-            'input[name="' + partido.grupo + '"]:checked'
-        );
-
-        if (!elegido) {
-            alert("Debes seleccionar un equipo en cada uno de los cuatro enfrentamientos.");
-            return;
-        }
-
-        pronosticos.push({
-            partido: partido.nombre,
-            equipo: elegido.value
-        });
-    }
-
-    const { jsPDF } = window.jspdf;
-    const pdf = new jsPDF("p", "mm", "a4");
-    const ancho = pdf.internal.pageSize.getWidth();
-
-    // Encabezado
-    pdf.setFillColor(15, 23, 42);
-    pdf.rect(0, 0, ancho, 43, "F");
-
-    pdf.setTextColor(125, 211, 252);
-    pdf.setFont("helvetica", "bold");
-    pdf.setFontSize(22);
-    pdf.text("QUINIELA LIGA MX", ancho / 2, 17, { align: "center" });
-
-    pdf.setFontSize(12);
-    pdf.text("APERTURA 2026 - CUARTOS DE FINAL", ancho / 2, 27, { align: "center" });
-
-    pdf.setFontSize(9);
-    pdf.text("PRONÓSTICO DE SEMIFINALISTAS", ancho / 2, 35, { align: "center" });
-
-    // Participante
-    pdf.setTextColor(15, 23, 42);
-    pdf.setFontSize(12);
-    pdf.text("PARTICIPANTE:", 18, 58);
-
-    pdf.setFont("helvetica", "bold");
-    pdf.text(nombre.toUpperCase().slice(0, 42), 55, 58);
-
-    pdf.setDrawColor(29, 78, 216);
-    pdf.line(18, 64, ancho - 18, 64);
-
-    // Subtítulo
-    pdf.setFont("helvetica", "normal");
-    pdf.setFontSize(10);
-    pdf.text("Estos son mis cuatro equipos elegidos para avanzar a semifinales:", 18, 77);
-
-    // Enfrentamientos
-    let y = 91;
-
-    pronosticos.forEach((p, i) => {
-        pdf.setFillColor(248, 251, 255);
-        pdf.setDrawColor(147, 197, 253);
-        pdf.roundedRect(18, y, ancho - 36, 25, 3, 3, "FD");
-
-        pdf.setTextColor(29, 78, 216);
-        pdf.setFont("helvetica", "bold");
-        pdf.setFontSize(10);
-        pdf.text("ENFRENTAMIENTO " + (i + 1), 25, y + 8);
-
-        pdf.setTextColor(71, 85, 105);
-        pdf.setFont("helvetica", "normal");
-        pdf.setFontSize(9);
-        pdf.text(p.partido, 25, y + 17);
-
-        pdf.setTextColor(15, 23, 42);
-        pdf.setFont("helvetica", "bold");
-        pdf.setFontSize(12);
-        pdf.text("AVANZA: " + p.equipo, ancho - 25, y + 14, { align: "right" });
-
-        y += 32;
-    });
-
-    // Pie de página
-    pdf.setDrawColor(29, 78, 216);
-    pdf.line(18, 235, ancho - 18, 235);
-
-    pdf.setTextColor(71, 85, 105);
-    pdf.setFont("helvetica", "normal");
-    pdf.setFontSize(9);
-    pdf.text("Una selección por enfrentamiento.", ancho / 2, 245, { align: "center" });
-
-    pdf.setFont("helvetica", "bold");
-    pdf.setTextColor(29, 78, 216);
-    pdf.setFontSize(11);
-    pdf.text("¡MUCHA SUERTE!", ancho / 2, 258, { align: "center" });
-
-    const nombreSeguro = nombre
-        .trim()
-        .replace(/[^a-zA-Z0-9áéíóúÁÉÍÓÚñÑ\s_-]/g, "")
-        .replace(/\s+/g, "_") || "Participante";
-
-    pdf.save("Quiniela_" + nombreSeguro + ".pdf");
+document.querySelectorAll(".team img").forEach(img=>img.addEventListener("error",()=>{
+img.style.display="none";img.parentElement.querySelector(".fallback").style.display="flex";
+}));
+function update(){
+const n=Number(!!picks.one)+Number(!!picks.two);
+document.getElementById("count").textContent=n+" DE 2 ELECCIONES";
+document.getElementById("percent").textContent=n*50+"%";
+document.getElementById("progressFill").style.width=n*50+"%";
+pdf.disabled=wa.disabled=!(n===2&&participantName());
 }
+document.querySelectorAll(".team").forEach(btn=>btn.addEventListener("click",()=>{
+picks[btn.dataset.group]=btn.dataset.value;
+document.querySelectorAll('[data-group="'+btn.dataset.group+'"]').forEach(b=>{
+const active=b===btn;b.classList.toggle("active",active);b.querySelector(".selected-label").textContent=active?"✓ ELEGIDO":"";
+});
+result.style.display="none";update();
+}));
+otherName.addEventListener("input",update);
+function message(){
+return "🏆 QUINIELA LIGA MX - APERTURA 2026\n\nParticipante: "+participantName()+
+"\n\nPrimer finalista: "+picks.one+"\nSegundo finalista: "+picks.two+
+"\n\nMi pronóstico para la gran final.\nGana quien acierte los dos equipos. No importa el marcador.";
+}
+function showResult(){
+document.getElementById("resultText").textContent="Participante: "+participantName()+" | Tus finalistas: "+picks.one+" y "+picks.two+".";
+result.style.display="block";
+}
+function makePdf(){
+const clean=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^\x20-\x7E]/g,"?").replace(/[\\()]/g,"\\$&");
+const lines=["QUINIELA LIGA MX - APERTURA 2026","LA GRAN FINAL","Participante: "+participantName(),"PRIMER FINALISTA: "+picks.one,"SEGUNDO FINALISTA: "+picks.two,"REGLAS","Gana quien acierte los dos equipos que disputaran la gran final.","No importa el marcador.","Quiniela entre companeros."];
+let stream="q\n0.94 0.97 1 rg 0 0 612 842 re f\n0.10 0.27 0.49 rg 35 720 542 90 re f\nBT /F1 19 Tf 55 775 Td ("+clean(lines[0])+") Tj ET\nBT /F1 15 Tf 55 745 Td ("+clean(lines[1])+") Tj ET\nBT /F1 12 Tf 0.10 0.20 0.35 rg 55 675 Td ("+clean(lines[2])+") Tj ET\nBT /F1 16 Tf 0.10 0.20 0.35 rg 55 620 Td ("+clean(lines[3])+") Tj ET\nBT /F1 16 Tf 0.10 0.20 0.35 rg 55 580 Td ("+clean(lines[4])+") Tj ET\nBT /F1 12 Tf 0.25 0.35 0.49 rg 55 500 Td ("+clean(lines[5])+") Tj ET\nBT /F1 11 Tf 55 475 Td ("+clean(lines[6])+") Tj ET\nBT /F1 11 Tf 55 455 Td ("+clean(lines[7])+") Tj ET\nBT /F1 10 Tf 55 405 Td ("+clean(lines[8])+") Tj ET\nQ";
+const objs=["<< /Type /Catalog /Pages 2 0 R >>","<< /Type /Pages /Kids [3 0 R] /Count 1 >>","<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>","<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>","<< /Length "+stream.length+" >>\nstream\n"+stream+"\nendstream"];
+let content="%PDF-1.4\n",offsets=[0];
+objs.forEach((o,i)=>{offsets.push(content.length);content+=(i+1)+" 0 obj\n"+o+"\nendobj\n";});
+const xref=content.length;
+content+="xref\n0 "+(objs.length+1)+"\n0000000000 65535 f \n";
+for(let i=1;i<offsets.length;i++)content+=String(offsets[i]).padStart(10,"0")+" 00000 n \n";
+content+="trailer\n<< /Size "+(objs.length+1)+" /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF";
+const url=URL.createObjectURL(new Blob([content],{type:"application/pdf"}));
+const a=document.createElement("a");a.href=url;
+a.download="Quiniela_LigaMX_"+participantName().replace(/[^a-zA-Z0-9]/g,"_")+".pdf";
+document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+}
+pdf.addEventListener("click",()=>{if(pdf.disabled)return;makePdf();showResult();});
+wa.addEventListener("click",()=>{if(wa.disabled)return;showResult();window.open("https://wa.me/527222525151?text="+encodeURIComponent(message()),"_blank");});
+document.getElementById("clear").addEventListener("click",()=>{
+picks.one="";picks.two="";participant.value="";otherName.value="";otherName.style.display="none";
+document.querySelectorAll(".team").forEach(b=>{b.classList.remove("active");b.querySelector(".selected-label").textContent="";});
+result.style.display="none";update();
+});
+update();
+})();
 </script>
-
-</body>
-</html>
+</body></html>
